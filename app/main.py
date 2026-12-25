@@ -115,8 +115,23 @@ def make(spec, cfg):
     return final, jpg, srt
 
 
+def check_channel(cfg):
+    """Never upload family dramas to the kids channel: the token must belong to Kahani4U."""
+    if cfg["mock_mode"]:
+        return
+    from youtube import service
+    items = service(cfg).channels().list(part="snippet", mine=True).execute().get("items", [])
+    names = [i["snippet"]["title"] for i in items]
+    log.info(f"📺 YouTube channel: {', '.join(names) or '?'}")
+    want = cfg.get("expected_channel", "Kahani4U")
+    if want not in names:
+        raise SystemExit(f"❌ Token '{', '.join(names)}' channel का है, '{want}' का नहीं — कुछ अपलोड नहीं किया। "
+                         "OAuth Playground में Kahani4U चुनकर नया refresh token बनाओ।")
+
+
 def publish(spec, cfg, state, privacy):
     from youtube import UploadLimit, upload  # noqa: F401
+    check_channel(cfg)
     final, thumb, srt = make(spec, cfg)
     meta = {"yt_title": spec["yt_title"][:100], "yt_description": spec["yt_description"],
             "yt_tags": spec.get("yt_tags", [])}
