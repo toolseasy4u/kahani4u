@@ -149,6 +149,9 @@ def run():
     from youtube import UploadLimit
     cfg, state = load_config(), load_state()
     today = time.strftime("%Y-%m-%d", ist_now())
+    if today < cfg.get("start_date", ""):
+        log.info(f"रोज़ वाले वीडियो {cfg['start_date']} से शुरू होंगे।")
+        return 0
     day = state.get("day", {})
     made_today = day.get("n", 0) if day.get("date") == today else 0
     want = cfg.get("per_day", 2) - made_today
