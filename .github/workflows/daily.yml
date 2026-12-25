@@ -1,0 +1,57 @@
+name: Kahani4U daily videos
+# Public repo: GitHub Actions minutes are free. Nothing of the finished videos is stored here
+# (no artifacts, no releases) — videos go straight to YouTube. Scripts are encrypted (secret SCRIPT_KEY).
+on:
+  schedule:
+    - cron: "41 12 * * *"   # 18:11 IST, before the KahaniManch4U run (21:07 IST)
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: "Story id to make and upload PRIVATE (e.g. d001). Empty = normal daily run"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: kahani4u
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg + fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-freefont-ttf libraqm0 libfribidi0 libharfbuzz0b >/dev/null
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+      - name: Make + upload
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+        run: |
+          for s in CF_ACCOUNT_ID CF_API_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN SCRIPT_KEY; do
+            [ -n "${!s}" ] || echo "❌ secret $s खाली है"
+          done
+          if [ -n "${{ inputs.preview }}" ]; then
+            python app/main.py preview "${{ inputs.preview }}"
+          else
+            python app/main.py run
+          fi
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "kahani4u-bot"
+          git config user.email "kahani4u-bot@users.noreply.github.com"
+          if [ -f state.json ]; then git add state.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Progress: $(date -u +%F)"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
+          fi
