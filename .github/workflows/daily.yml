@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       task:
-        description: "Other job: brand | channel | more:N (upload N extra stories now)"
+        description: "Other job: brand | channel | more:N | news:YYYY-MM-DD"
         required: false
         default: ""
 permissions:
@@ -45,7 +45,9 @@ jobs:
             [ -n "${!s}" ] || echo "❌ secret $s खाली है"
           done
           T="${{ inputs.task }}"
-          if [ "${T%%:*}" = "more" ]; then
+          if [ "${T%%:*}" = "news" ]; then
+            python app/news.py "${T#news:}"
+          elif [ "${T%%:*}" = "more" ]; then
             python app/main.py run "${T#more:}"
           elif [ "$T" = "brand" ]; then
             python app/brand.py
