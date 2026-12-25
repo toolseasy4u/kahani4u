@@ -4,3 +4,4 @@ edge-tts>=7.0
 google-api-python-client>=2.120
 google-auth>=2.29
 numpy>=1.26
+httplib2==0.22.0   # 0.3x breaks on some gzip replies (watermark upload: range() arg 3 must not be zero)
