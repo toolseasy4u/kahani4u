@@ -194,7 +194,7 @@ def set_channel_seo(cfg, log):
     wm = ROOT / "assets" / "watermark.png"
     if wm.exists():
         try:
-            yt.watermarks().set(channelId=ch["id"], media_body=MediaFileUpload(str(wm), mimetype="image/png", resumable=True, chunksize=1024 * 1024), body={
+            yt.watermarks().set(channelId=ch["id"], media_body=MediaFileUpload(str(wm), mimetype="image/png"), body={
                 "timing": {"type": "offsetFromStart", "offsetMs": "0"},
                 "position": {"type": "corner", "cornerPosition": "bottomRight"},
                 "targetChannelId": ch["id"]}).execute()
