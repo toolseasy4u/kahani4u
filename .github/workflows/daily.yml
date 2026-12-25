@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       task:
-        description: "Other job: channel (update channel settings/banner)"
+        description: "Other job: brand (make banner/logo) or channel (apply channel settings + banner)"
         required: false
         default: ""
 permissions:
@@ -44,7 +44,9 @@ jobs:
           for s in CF_ACCOUNT_ID CF_API_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN SCRIPT_KEY; do
             [ -n "${!s}" ] || echo "❌ secret $s खाली है"
           done
-          if [ "${{ inputs.task }}" = "channel" ]; then
+          if [ "${{ inputs.task }}" = "brand" ]; then
+            python app/brand.py
+          elif [ "${{ inputs.task }}" = "channel" ]; then
             python app/main.py channel
           elif [ -n "${{ inputs.preview }}" ]; then
             python app/main.py preview "${{ inputs.preview }}"
@@ -57,6 +59,7 @@ jobs:
           git config user.name "kahani4u-bot"
           git config user.email "kahani4u-bot@users.noreply.github.com"
           if [ -f state.json ]; then git add state.json; fi
+          git add assets/*.png || true
           if ! git diff --cached --quiet; then
             git commit -m "Progress: $(date -u +%F)"
             for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
