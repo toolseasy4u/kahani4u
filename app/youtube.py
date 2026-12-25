@@ -200,7 +200,8 @@ def set_channel_seo(cfg, log):
                 "targetChannelId": ch["id"]}).execute()
             log.info("  watermark ✓")
         except Exception as e:
-            log.info(f"  watermark नहीं हुआ: {str(e)[:200]}")
+            import traceback
+            log.info(f"  watermark नहीं हुआ: {str(e)[:200]}\n{traceback.format_exc()[-1500:]}")
     try:
         state = json.loads((ROOT / "state.json").read_text(encoding="utf-8"))
         have = {pid for sec in yt.channelSections().list(part="contentDetails", mine=True).execute().get("items", [])
