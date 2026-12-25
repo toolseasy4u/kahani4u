@@ -187,6 +187,14 @@ def main(argv):
     if cmd == "preview":
         cfg, state = load_config(), load_state()
         return 0 if publish(decrypt(script_path(argv[2])), cfg, state, "private") else 1
+    if cmd == "channel":  # description, keywords, banner, watermark, audience, Home-tab playlist
+        from youtube import set_channel_seo
+        cfg = load_config()
+        check_channel(cfg)
+        cfg.setdefault("series_playlists", {})
+        cfg.setdefault("categories", {})
+        set_channel_seo(cfg, log)
+        return 0
     if cmd == "check":
         st = load_state()
         left = [i for i in all_ids() if i not in st["done"]]

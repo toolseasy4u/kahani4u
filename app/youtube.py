@@ -184,6 +184,13 @@ def set_channel_seo(cfg, log):
         except Exception as e:
             log.info(f"  banner नहीं हुआ: {str(e)[:200]}")
     yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": b}).execute()
+    if "made_for_kids" in cfg:  # channel-level audience setting
+        try:
+            yt.channels().update(part="status", body={"id": ch["id"], "status": {
+                "selfDeclaredMadeForKids": bool(cfg["made_for_kids"])}}).execute()
+            log.info(f"  audience ✓ made for kids = {bool(cfg['made_for_kids'])}")
+        except Exception as e:
+            log.info(f"  audience setting नहीं हुआ: {str(e)[:200]}")
     wm = ROOT / "assets" / "watermark.png"
     if wm.exists():
         try:

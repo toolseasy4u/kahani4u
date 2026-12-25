@@ -10,6 +10,10 @@ on:
         description: "Story id to make and upload PRIVATE (e.g. d001). Empty = normal daily run"
         required: false
         default: ""
+      task:
+        description: "Other job: channel (update channel settings/banner)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -40,7 +44,9 @@ jobs:
           for s in CF_ACCOUNT_ID CF_API_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN SCRIPT_KEY; do
             [ -n "${!s}" ] || echo "❌ secret $s खाली है"
           done
-          if [ -n "${{ inputs.preview }}" ]; then
+          if [ "${{ inputs.task }}" = "channel" ]; then
+            python app/main.py channel
+          elif [ -n "${{ inputs.preview }}" ]; then
             python app/main.py preview "${{ inputs.preview }}"
           else
             python app/main.py run
