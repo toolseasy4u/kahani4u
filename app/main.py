@@ -153,6 +153,9 @@ def publish(spec, cfg, state, privacy):
                 state.pop("_last_thumb_ok", None)
                 state["done"][spec["id"]]["short_id"] = sid
                 save_state(state)
+                import meta
+                state["done"][spec["id"]].update(meta.share(short, script, vid, cfg, log))
+                save_state(state)
         except UploadLimit:
             log.info("  ⏸  Short: YouTube upload limit")
         except Exception as e:

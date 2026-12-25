@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       task:
-        description: "Other job: brand | channel | more:N (upload N extra stories now)"
+        description: "Other job: brand | channel | meta | more:N (upload N extra stories now)"
         required: false
         default: ""
 permissions:
@@ -40,12 +40,15 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           SCRIPT_KEY: ${{ secrets.SCRIPT_KEY }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
         run: |
           for s in CF_ACCOUNT_ID CF_API_TOKEN YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN SCRIPT_KEY; do
             [ -n "${!s}" ] || echo "❌ secret $s खाली है"
           done
           T="${{ inputs.task }}"
-          if [ "${T%%:*}" = "more" ]; then
+          if [ "$T" = "meta" ]; then
+            python app/meta.py
+          elif [ "${T%%:*}" = "more" ]; then
             python app/main.py run "${T#more:}"
           elif [ "$T" = "brand" ]; then
             python app/brand.py
