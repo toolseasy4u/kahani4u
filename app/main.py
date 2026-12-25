@@ -142,6 +142,21 @@ def publish(spec, cfg, state, privacy):
                                  "made": time.strftime("%Y-%m-%d %H:%M", ist_now()),
                                  "thumb_ok": state.pop("_last_thumb_ok", False), "playlists_ok": pl_ok}
     save_state(state)
+    if cfg.get("shorts") and real_privacy == "public":
+        try:
+            import shorts
+            script = {"title": spec["script"].get("title") or spec["title"],
+                      "yt_description": spec["yt_description"], "yt_tags": spec.get("yt_tags", [])}
+            short = shorts.make_short(final.parent, script, {}, cfg, log)
+            if short:
+                sid, _, _ = upload(short, None, None, shorts.short_meta(script, vid), cfg, state, log, [])
+                state.pop("_last_thumb_ok", None)
+                state["done"][spec["id"]]["short_id"] = sid
+                save_state(state)
+        except UploadLimit:
+            log.info("  ⏸  Short: YouTube upload limit")
+        except Exception as e:
+            log.info(f"  Short नहीं बना/अपलोड हुआ: {str(e)[:200]}")
     return vid
 
 

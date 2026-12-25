@@ -9,6 +9,6 @@
   "seconds_per_picture": 9,
   "music_volume": 0.3,
   "branding": false,
-  "shorts": false,
+  "shorts": true,
   "vision_check": false
 }
