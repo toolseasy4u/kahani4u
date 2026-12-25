@@ -108,7 +108,10 @@ def _say(text, voice, rate, pitch, path, cfg, log):
 
 
 SAY_AS = [(re.compile(r"Kahani\s*Manch\s*4\s*U", re.I), "कहानी मंच फॉर यू"),
-          (re.compile(r"कहानी\s*मंच\s*4\s*[Uu]"), "कहानी मंच फॉर यू")]
+          (re.compile(r"कहानी\s*मंच\s*4\s*[Uu]"), "कहानी मंच फॉर यू"),
+          (re.compile(r"Kahani\s*4\s*U", re.I), "कहानी फॉर यू"),
+          (re.compile(r"कहानी\s*4\s*[Uu]"), "कहानी फॉर यू"),
+          (re.compile(r"(?<=\w)4U\b"), " फॉर यू")]
 
 
 def speakable(text):
