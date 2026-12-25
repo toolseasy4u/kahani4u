@@ -145,7 +145,7 @@ def publish(spec, cfg, state, privacy):
     return vid
 
 
-def run():
+def run(extra=0):
     from youtube import UploadLimit
     cfg, state = load_config(), load_state()
     today = time.strftime("%Y-%m-%d", ist_now())
@@ -154,7 +154,7 @@ def run():
         return 0
     day = state.get("day", {})
     made_today = day.get("n", 0) if day.get("date") == today else 0
-    want = cfg.get("per_day", 2) - made_today
+    want = extra or (cfg.get("per_day", 2) - made_today)  # extra: owner asked for more today
     if want <= 0:
         log.info(f"आज ({today}) के {made_today} वीडियो बन चुके — कल फिर।")
         return 0
@@ -186,7 +186,7 @@ def run():
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "run"
     if cmd == "run":
-        return run()
+        return run(int(argv[2]) if len(argv) > 2 else 0)
     if cmd == "preview":
         cfg, state = load_config(), load_state()
         return 0 if publish(decrypt(script_path(argv[2])), cfg, state, "private") else 1
