@@ -78,7 +78,7 @@ def report():
         per, sources, terms = analytics(c, start, today.isoformat())
         a_err = None
     except Exception as e:  # noqa: BLE001
-        per, sources, terms, a_err = {}, [], [], str(e)[:200]
+        per, sources, terms, a_err = {}, [], [], (getattr(e, "reason", None) or str(e))[-200:]
     out = []
     for v in vids:
         sn, st = v["snippet"], v.get("statistics", {})
