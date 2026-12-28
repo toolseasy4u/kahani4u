@@ -108,7 +108,7 @@ def make(spec, cfg):
                           png, refs=[refs[c] for c in ids if c in refs], log=log)
     from PIL import Image
     im = Image.open(png).convert("RGB")
-    imagegen._title(im, spec.get("thumb_text_en") or spec.get("thumb_text") or script["title"])  # owner 28 Dec: English
+    imagegen._title(im, spec.get("thumb_text_en") or imagegen.english_title(cfg, spec.get("thumb_text") or script["title"], log))  # owner 28 Dec: English
     im.save(jpg, quality=88)
     t = sum(durs)
     log.info(f"✅ वीडियो तैयार: {int(t // 60)}:{int(t % 60):02d} मिनट, {sum(shots)} तस्वीरें")
