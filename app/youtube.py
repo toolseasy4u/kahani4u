@@ -92,7 +92,9 @@ def upload(video, thumb, srt, script, cfg, state, log, playlists=(), privacy_sta
                     "tags": script.get("yt_tags", []), "categoryId": cfg.get("yt_category", "1"),
                     "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
         "status": {"privacyStatus": privacy_status or cfg["privacy_status"], "selfDeclaredMadeForKids": cfg.get("made_for_kids", False),
-                   "embeddable": True, "license": "youtube"},
+                   "embeddable": True, "license": "youtube",
+                   # owner 28 Dec 2026: photorealistic AI pictures -> YouTube "altered or synthetic content" label
+                   "containsSyntheticMedia": bool(cfg.get("ai_disclosure", False))},
     }
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True,

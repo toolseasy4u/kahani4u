@@ -136,5 +136,23 @@ def apply():
         print(f"✅ {v['id']}: \"{sn['title'][:60]}\" → \"{new['title'][:60]}\" ({u.get('why', '')[:80]})")
 
 
+def ailabel():
+    """Owner 28 Dec 2026: mark every upload of this channel as altered/synthetic (AI) content."""
+    yt = build("youtube", "v3", credentials=creds(), cache_discovery=False)
+    _, vids = uploads(yt)
+    n = 0
+    for v in vids:
+        st = v["status"]
+        if st.get("containsSyntheticMedia"):
+            continue
+        body = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable",
+                                   "selfDeclaredMadeForKids") if k in st}
+        body["containsSyntheticMedia"] = True
+        yt.videos().update(part="status", body={"id": v["id"], "status": body}).execute()
+        n += 1
+        print(f"✅ AI label: {v['id']} {v['snippet']['title'][:60]}")
+    print(f"AI label लगाया: {n} videos")
+
+
 if __name__ == "__main__":
-    {"report": report, "apply": apply}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    {"report": report, "apply": apply, "ailabel": ailabel}[sys.argv[1] if len(sys.argv) > 1 else "report"]()

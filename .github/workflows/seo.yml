@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "report | apply"
+        description: "report | apply | ailabel"
         default: report
 
 permissions:
