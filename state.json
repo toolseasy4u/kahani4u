@@ -138,13 +138,31 @@
       "thumb_ok": true,
       "playlists_ok": true,
       "short_id": "fpP3a-adwcA"
+    },
+    "d017": {
+      "video_id": "CtnMsAeBljo",
+      "privacy": "public",
+      "title": "माँ का बुना स्वेटर — एक बेटे की शर्म और सबक | Hindi Kahani | Kahani4U",
+      "made": "2026-12-30 02:06",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "EOIOZAsd4Ew"
+    },
+    "d018": {
+      "video_id": "LrxEBakyUVs",
+      "privacy": "public",
+      "title": "राखी का कर्ज़ | जिस बहन का हिस्सा छीना, उसी ने बचाया घर | Hindi Kahani | Kahani4U",
+      "made": "2026-12-30 02:14",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "JohBh4c8sM0"
     }
   },
   "playlists": {
     "परिवार की कहानियाँ | Kahani4U": "PLHWoqTL7_KdA"
   },
   "day": {
-    "date": "2026-12-29",
-    "n": 3
+    "date": "2026-12-30",
+    "n": 2
   }
 }
