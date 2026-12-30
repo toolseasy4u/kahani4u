@@ -164,13 +164,40 @@
       "made": "2026-12-30 19:12",
       "thumb_ok": true,
       "playlists_ok": true
+    },
+    "d019": {
+      "video_id": "BLcz6BRNDFA",
+      "privacy": "public",
+      "title": "आधी रात दादी किससे बात करती थीं? | दादी का टूटा फ़ोन | Hindi Kahani | Kahani4U",
+      "made": "2026-12-31 01:31",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "BwOG5DeT1GI"
+    },
+    "d020": {
+      "video_id": "DGE6dkqa7BA",
+      "privacy": "public",
+      "title": "टिफ़िन वाली चिट्ठी | बेरोज़गार पति और एक अनजान मदद | Hindi Kahani | Kahani4U",
+      "made": "2026-12-31 01:39",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "O060Vv1UWGw"
+    },
+    "d021": {
+      "video_id": "nDSRu918QQY",
+      "privacy": "public",
+      "title": "मास्टर जी की साइकिल — 30 साल बाद लौटा एक पुराना छात्र | Hindi Kahani | Kahani4U",
+      "made": "2026-12-31 01:47",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "CRcx2De2kUM"
     }
   },
   "playlists": {
     "परिवार की कहानियाँ | Kahani4U": "PLHWoqTL7_KdA"
   },
   "day": {
-    "date": "2026-12-30",
-    "n": 2
+    "date": "2026-12-31",
+    "n": 3
   }
 }
