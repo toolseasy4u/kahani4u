@@ -17,7 +17,7 @@ from pathlib import Path
 import imagegen
 import tts
 import video
-from common import MUSIC, OUTPUT, ROOT, get_logger, load_config, media_duration
+from common import MUSIC, OUTPUT, ROOT, QuotaExceeded, get_logger, load_config, media_duration
 
 log = get_logger()
 STATE = ROOT / "state.json"
@@ -189,6 +189,9 @@ def run(extra=0):
             save_state(state)
         except UploadLimit as e:
             log.info(f"⏸  YouTube upload limit — कल फिर ({str(e)[:120]})")
+            break
+        except QuotaExceeded as e:  # Cloudflare's free images ran out: not the story's fault, try again tomorrow
+            log.info(f"⏸  Cloudflare image limit — {sid} कल फिर ({str(e)[:120]})")
             break
         except Exception as e:  # one broken story must not stop the next one
             log.info(f"❌ {sid} नहीं बना: {str(e)[:300]}")
