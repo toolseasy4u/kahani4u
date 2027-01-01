@@ -218,13 +218,40 @@
       "thumb_ok": true,
       "playlists_ok": true,
       "short_id": "N4vWpZW7pLo"
+    },
+    "d025": {
+      "video_id": "EwfwuUTWXKk",
+      "privacy": "public",
+      "title": "माँ ने तीन साल बात नहीं की, क्योंकि बेटा घर जमाई बन गया | Hindi Kahani | Kahani4U",
+      "made": "2027-01-02 02:15",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "-fwi0EeXcqU"
+    },
+    "d026": {
+      "video_id": "tovyuPsP9zs",
+      "privacy": "public",
+      "title": "“मैं रुका था, ताकि तू उड़ सके” — एक मिल वाले पिता की कहानी | Hindi Kahani | Kahani4U",
+      "made": "2027-01-02 02:33",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "7Li0qKz4oYA"
+    },
+    "d027": {
+      "video_id": "wlAHUJ7r1N0",
+      "privacy": "public",
+      "title": "पप्पू ब्रास बैंड की ‘आख़िरी’ बारात | Hindi Kahani | Kahani4U",
+      "made": "2027-01-02 02:51",
+      "thumb_ok": true,
+      "playlists_ok": true,
+      "short_id": "CbuCbGm8R8s"
     }
   },
   "playlists": {
     "परिवार की कहानियाँ | Kahani4U": "PLHWoqTL7_KdA"
   },
   "day": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "n": 3
   }
 }
